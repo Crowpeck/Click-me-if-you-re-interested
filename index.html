@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Heart Button + Message + Smart Video Loop</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Background Video */
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* Front Page */
+    #front-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      width: 100vw;
+      color: white;
+      position: relative;
+      z-index: 2;
+    }
+
+    #heart-button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      width: 160px;
+      height: 160px;
+      position: relative;
+      filter: drop-shadow(0 0 6px #ff5c68);
+      animation: heartbeat 1.5s infinite;
+      user-select: none;
+    }
+
+    #heart-button svg {
+      width: 100%;
+      height: 100%;
+      fill: #ff5c68;
+      transition: fill 0.3s ease;
+    }
+
+    #heart-button:hover svg {
+      fill: #ff4081;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px #ff5c68); }
+      50% { transform: scale(1.15); filter: drop-shadow(0 0 15px #ff4081); }
+    }
+
+    #front-text {
+      font-size: 2rem;
+      margin-top: 30px;
+      text-align: center;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    }
+
+    /* Message Page */
+    .message-page {
+      display: none;
+      background: rgba(46, 46, 46, 0.9);
+      width: 75vw;
+      height: 75vh;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      color: #fff;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.6;
+      box-sizing: border-box;
+      white-space: pre-wrap;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: left;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      overflow-y: auto;
+      z-index: 2;
+    }
+
+    .letter {
+      opacity: 0;
+      display: inline-block;
+      transition: opacity 0.3s ease-in-out;
+      user-select: none;
+      margin-right: 2px;
+      text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8),
+                   0 0 14px rgba(29, 215, 96, 1);
+    }
+
+    /* Next Button */
+    #next-btn {
+      margin-top: 30px;
+      align-self: center;
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      background: #ff5c68;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      display: none; /* hidden until typing finishes */
+      transition: background 0.3s ease;
+    }
+
+    #next-btn:hover {
+      background: #ff4081;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay muted playsinline id="bg-video">
+    <source src="leaves.mp4" type="video/mp4">
+  </video>
+
+  <!-- Front Page -->
+  <div id="front-page">
+    <button id="heart-button" aria-label="Click to open message">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+          2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 
+          14.76 3 16.5 3 19.58 3 22 5.42 
+          22 8.5c0 3.78-3.4 6.86-8.55 
+          11.54L12 21.35z"/>
+      </svg>
+    </button>
+    <div id="front-text">Look inside my heart and see what’s in there</div>
+  </div>
+
+<script>
+  // Message text
+  const message = `You're like the sun and the moon, you radiate even  more brightly than the sun.
+You have your own flaws but still I'm drawn to you.
+I like the uniqueness and imperfections in you, just   like the moon that captivates me,
+you're beautiful in your own way so smile princess :)`;
+
+  const frontPage = document.getElementById('front-page');
+  const heartButton = document.getElementById('heart-button');
+  let index = 0;
+
+  // Heart Button Click
+  heartButton.addEventListener('click', () => {
+    frontPage.style.display = 'none';
+
+    const messagePage = document.createElement('div');
+    messagePage.className = 'message-page';
+
+    const messageText = document.createElement('p');
+    messagePage.appendChild(messageText);
+
+    // Next button
+    const nextBtn = document.createElement('button');
+    nextBtn.id = "next-btn";
+    nextBtn.textContent = "Next →";
+    nextBtn.onclick = () => {
+      window.location.href = "https://www.instagram.com/stories/highlights/18039435227392790/";
+    };
+    messagePage.appendChild(nextBtn);
+
+    document.body.appendChild(messagePage);
+
+    typeWriter(messageText, message, nextBtn);
+    messagePage.style.display = 'flex';
+  });
+
+  // Typewriter effect
+  function typeWriter(element, text, nextBtn) {
+    function showLetter() {
+      if (index < text.length) {
+        const char = text.charAt(index);
+        const span = document.createElement('span');
+        span.className = 'letter';
+
+        if (char === "\n") {
+          element.appendChild(document.createElement("br"));
+        } else {
+          span.textContent = char;
+          element.appendChild(span);
+          setTimeout(() => { span.style.opacity = '1'; }, 10);
+        }
+
+        index++;
+        setTimeout(showLetter, 120);
+      } else {
+        // Show Next button when done
+        nextBtn.style.display = "block";
+      }
+    }
+    showLetter();
+  }
+
+  // 🎥 Video Smart Loop: play 0–30 once, then loop 20–30
+  const video = document.getElementById("bg-video");
+  let loopFrom20 = false;
+
+  video.addEventListener("timeupdate", () => {
+    if (!loopFrom20 && video.currentTime >= 30) {
+      loopFrom20 = true;
+      video.currentTime = 20;
+      video.play();
+    } else if (loopFrom20 && video.currentTime >= 30) {
+      video.currentTime = 20;
+      video.play();
+    }
+  });
+</script>
+</body>
+</html>
